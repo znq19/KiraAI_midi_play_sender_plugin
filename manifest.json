@@ -1,9 +1,9 @@
 {
   "plugin_id": "midi_play_sender",
   "display_name": "MIDI演奏语音条",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "author": "znq19",
-  "description": "搜索MIDI谱并用合成器演奏发QQ语音条：LLM自然语言点歌、/弹奏命令词，异步渲染完成后自动发送并通知。",
+  "description": "搜索MIDI谱并用合成器演奏发QQ语音条：LLM自然语言点歌、/弹奏命令词，异步渲染完成后自动发送并通知；支持并行渲染（每会话/全局上限+排队）、缓存与谱库、用户引用已发送语音条时自动向主 LLM 说明来源。",
   "repo": "https://github.com/znq19/KiraAI_midi_play_sender_plugin",
   "core_version": ">=2.6.1",
   "icon": "icon.png"
