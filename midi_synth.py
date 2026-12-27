@@ -6,6 +6,7 @@
 CLI 用法（便于独立调试）:
   python midi_synth.py <in.mid> <out.ogg> [preset]
 """
+import struct
 import sys
 from pathlib import Path
 
@@ -47,7 +48,6 @@ def repair_midi_file(src, dst) -> bool:
     典型场景：个别事件的 data byte 越界（如 velocity=139），chunk 结构本身正常，
     mido 严格拒绝但内容绝大部分可用——修复后即可正常渲染。
     """
-    import struct
     from io import BytesIO
     from mido.midifiles.midifiles import read_track
 
@@ -85,8 +85,6 @@ def repair_midi_file(src, dst) -> bool:
 
 def _rebuild_track(chunk: bytes) -> bytes:
     """重建单个 MTrk 数据体：channel voice data byte 掩码，meta/sysex 原样，损坏处截断补 EOT。"""
-    import struct
-
     new_chunk = bytearray()
     p = 0
     running = None
@@ -171,7 +169,7 @@ def render(mid_path, out_ogg, preset: str = "piano",
            internal_sr: int = 44100, out_sr: int = 24000) -> tuple[str, float]:
     """渲染 MIDI 为 OGG Opus，返回 (输出路径, 时长秒)。CPU 密集，调用方应放线程池。"""
     if preset not in PRESETS:
-        preset = "default"
+        raise MidiRenderError(f"未知乐器 preset：{preset}")
     try:
         mid = mido.MidiFile(mid_path)
         duration = float(getattr(mid, "length", 0.0))

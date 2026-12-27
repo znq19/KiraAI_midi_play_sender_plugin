@@ -93,6 +93,29 @@
         "type": "integer",
         "name": "网络请求超时秒数",
         "default": 60
+      },
+      "max_parallel_per_session": {
+        "type": "integer",
+        "name": "每会话最大并行渲染数",
+        "default": 3,
+        "minimum": 1,
+        "maximum": 10,
+        "hint": "同一个群/私聊里同时渲染的曲子上限，超出的排队等待（每会话最多 2×该值在渲染/排队，再多直接拒绝）；不同曲子并行渲染，发送按会话串行。"
+      },
+      "max_parallel_global": {
+        "type": "integer",
+        "name": "全局最大并行渲染数",
+        "default": 4,
+        "minimum": 1,
+        "maximum": 16,
+        "hint": "所有会话加起来同时渲染的曲子上限（渲染是 CPU 密集，默认 4 较稳；机器强可调大）。"
+      },
+      "queue_timeout_sec": {
+        "type": "integer",
+        "name": "排队等待上限(秒)",
+        "default": 600,
+        "minimum": 0,
+        "hint": "排队超过这个时间仍未轮到，就放弃该任务并告知用户（不会静默丢掉）。0 = 一直等。"
       }
     }
   },
